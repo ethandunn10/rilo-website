@@ -1,0 +1,253 @@
+---
+/* Rilo homepage (Astro). The look comes from /css/style.css (the same
+   file the privacy / support / survey pages use) plus home.css. */
+import '../styles/home.css';
+
+const BETA = 'https://testflight.apple.com/join/rfWfEGvF';
+const TESTFLIGHT_APP = 'https://apps.apple.com/app/testflight/id899247664';
+
+/* the real app screens (Dec 13 build), status bar cropped off */
+const screens = [
+  { src: '/img/app/shield.jpg', bg: '#F7F5EF', title: 'the lock', text: 'rilo locks the apps you picked.',
+    alt: "rilo's lock screen over instagram: rilo locked instagram, do your habits to unlock." },
+  { src: '/img/app/suggestion.jpg', bg: '#A9DDF0', title: 'the nudge', text: 'he gives you something better to do.',
+    alt: "rilo asking 'before you do. what about this: go for a 10 min walk' with an 'ok, i'll do that' button." },
+  { src: '/img/app/habit.jpg', bg: '#A9DDF0', title: 'the habit', text: 'do a habit, earn time back.',
+    alt: 'a habit timer in rilo: do a stretch routine, 4:59 left.' },
+];
+
+/* a few of the 23 skins, from the app's real ladder (Levels.swift) */
+const levels = [
+  { level: 1,   name: 'OG Rilo',   img: 'original-coach', fx: 'fade' },
+  { level: 10,  name: 'gold',      img: 'gold-coach',     fx: 'pop' },
+  { level: 25,  name: 'astronaut', img: 'astro-coach',    fx: 'float' },
+  { level: 50,  name: 'ronin',     img: 'ronin-coach',    fx: 'dash' },
+  { level: 100, name: 'samurai',   img: 'samurai-coach',  fx: 'gold' },
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rilo · your screen-time buddy</title>
+<meta name="description" content="rilo is your screen-time buddy for iPhone. he blocks the apps that steal your time and gives you something better to do.">
+<meta name="theme-color" content="#A6DDF0">
+
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rilo · your screen-time buddy">
+<meta property="og:description" content="rilo gets you off your phone and gives you something better to do.">
+<meta property="og:image" content="https://rilo.one/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rilo · your screen-time buddy">
+<meta name="twitter:description" content="rilo gets you off your phone and gives you something better to do.">
+<meta name="twitter:image" content="https://rilo.one/img/og.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<script is:inline>document.documentElement.classList.add('js');</script>
+</head>
+<body class="home">
+
+<a class="skip-link" href="#main">skip to content</a>
+
+<!-- the sky behind the whole page (the app's grass theme) -->
+<div class="world" aria-hidden="true">
+  <div class="sky is-on" data-theme="grass">
+    <div class="w-sun w-sun--top" style="top:84px;right:7%;--s:clamp(70px,9vw,110px);--core:#FFEDA3;--glow:rgba(255,248,216,.6)"></div>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="nav__in">
+    <a class="nav__brand" href="#top">
+      <img src="/img/favicon.svg" alt="" width="34" height="34" class="nav__icon">
+      <span>rilo</span>
+    </a>
+    <a class="btn btn--sm" href={BETA} target="_blank" rel="noopener">Try the beta</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 1 · hero -->
+<section class="hero2" id="top">
+  <div class="wrap center">
+    <img class="hero2__rilo" src="/img/panda/original-wave.png" width="832" height="728"
+         alt="rilo the panda, waving" fetchpriority="high">
+    <h1 class="hero2__title">your screen-time buddy that gives you something better to do.</h1>
+    <div class="hero2__cta">
+      <a class="btn btn--lg btn--beta" href={BETA} target="_blank" rel="noopener">Try the beta</a>
+      <p class="beta-note">Rilo is in beta on iPhone. Install <a href={TESTFLIGHT_APP} target="_blank" rel="noopener">TestFlight</a> first, then tap the link.</p>
+    </div>
+  </div>
+  <div class="hero2__hills" aria-hidden="true">
+    <svg viewBox="0 0 1440 220" preserveAspectRatio="none">
+      <path fill="#A8DCA0" d="M0 96c180-46 340 24 520 22S900 58 1080 60s260 40 360 52v108H0z"/>
+      <path fill="#4CC160" d="M0 136c200-40 360 10 560 16s420-44 620-38 180 28 260 40v66H0z"/>
+      <path fill="#2E8B3E" d="M0 180c240-28 420 12 660 14s460-30 780-18v44H0z"/>
+    </svg>
+  </div>
+</section>
+
+<!-- 2 · phone demo -->
+<section class="block demo" id="demo">
+  <div class="wrap">
+    <div class="demo__grid">
+      <div class="demo__phone" data-reveal>
+        <div class="phone">
+          <div class="phone__screen" id="demo-screen" style={`background:${screens[0].bg}`}>
+            {screens.map((s, i) => (
+              <img class:list={['scr', { 'is-on': i === 0 }]} data-i={i} data-bg={s.bg} src={s.src}
+                   width="780" height="1592" alt={s.alt} loading={i === 0 ? 'eager' : 'lazy'} decoding="async">
+            ))}
+          </div>
+          <div class="phone__island" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="demo__text">
+        <p class="label" data-reveal>the app</p>
+        <h2 data-reveal>this is rilo.</h2>
+        <ol class="demo__steps" data-reveal>
+          {screens.map((s, i) => (
+            <li><button type="button" class:list={['demo__step', { 'is-on': i === 0 }]} data-i={i} aria-pressed={i === 0 ? 'true' : 'false'}>
+              <b>{s.title}</b><span>{s.text}</span>
+            </button></li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · how it works -->
+<section class="block" id="how">
+  <div class="wrap center">
+    <p class="label" data-reveal>how it works</p>
+    <h2 data-reveal>three steps.</h2>
+    <ol class="steps">
+      <li class="card" data-reveal><span class="steps__n">1</span><p>pick the apps that steal your time.</p></li>
+      <li class="card" data-reveal><span class="steps__n">2</span><p>rilo blocks them and suggests something real to do instead.</p></li>
+      <li class="card" data-reveal><span class="steps__n">3</span><p>earn time back by doing habits.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 4 · why not opal -->
+<section class="block" id="why">
+  <div class="wrap center">
+    <p class="label" data-reveal>rilo vs. opal</p>
+    <h2 data-reveal>more than a blocker.</h2>
+    <ul class="why">
+      <li class="card" data-reveal><b>he gets to know you.</b><span>your hobbies, your goals, the times you slip.</span></li>
+      <li class="card" data-reveal><b>real suggestions.</b><span>not just "take a break". things like "go for a 10 min walk".</span></li>
+      <li class="card" data-reveal><b>habits earn you time.</b><span>do one, get minutes back on your apps.</span></li>
+      <li class="card" data-reveal><b>unlock skins.</b><span>level up and a new rilo is yours.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 5 · skins: pinned, one level at a time -->
+<section class="lv" id="levels" aria-labelledby="lv-title">
+  <div class="lv__track" id="lv-track">
+    <div class="lv__stage" id="lv-stage">
+      <div class="lv__glow" aria-hidden="true"></div>
+      <div class="lv__head">
+        <p class="label" id="lv-title">level up by using less</p>
+        <p class="lv__more">23 Rilos to unlock. Here are a few.</p>
+      </div>
+      <ol class="lv__slides">
+        {levels.map((l, i) => (
+          <li class:list={['lv__slide', `lv__slide--${l.fx}`, { 'is-on': i === 0 }]} data-i={i}>
+            <p class="lv__num"><span>level</span><b>{l.level}</b></p>
+            <div class="lv__art">
+              {l.fx === 'gold' && <div class="lv__halo" aria-hidden="true"></div>}
+              <img src={`/img/panda/${l.img}.png`} width="832" height="728" loading="lazy" decoding="async"
+                   alt={`${l.name} rilo, unlocked at level ${l.level}`}>
+            </div>
+            <p class="lv__name">{l.name}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="lv__dots" aria-hidden="true">
+        {levels.map((_, i) => <span class:list={{ 'is-on': i === 0 }}></span>)}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · second beta button -->
+<section class="block cta2" id="beta">
+  <div class="wrap center">
+    <img class="cta2__rilo" data-reveal src="/img/panda/original-coach.png" width="832" height="728" alt="rilo, cheering you on" loading="lazy">
+    <h2 data-reveal>get your time back.</h2>
+    <div data-reveal class="hero2__cta">
+      <a class="btn btn--lg btn--beta" href={BETA} target="_blank" rel="noopener">Try the beta</a>
+      <p class="beta-note">Rilo is in beta on iPhone. Install <a href={TESTFLIGHT_APP} target="_blank" rel="noopener">TestFlight</a> first, then tap the link.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · email signup (same Google Form as before) -->
+<section class="block signup" id="waitlist">
+  <div class="wrap wrap--narrow center">
+    <div class="signup__card" data-reveal>
+      <h3>Want launch updates?</h3>
+      <p>Get notified when Rilo hits the App Store.</p>
+
+      <div class="wait">
+        <form class="wait__form" id="waitlist-form" novalidate>
+          <label class="sr-only" for="wait-email">your email address</label>
+          <input id="wait-email" type="email" name="email" inputmode="email" autocomplete="email"
+                 placeholder="you@email.com" aria-describedby="wait-error" required>
+          <button class="btn btn--lg btn--ghost" type="submit" id="wait-submit">notify me</button>
+        </form>
+        <p class="wait__error" id="wait-error" role="alert" hidden></p>
+
+        <div class="wait__done" id="wait-done" hidden>
+          <!-- the optional survey offer; /js/survey.js runs it -->
+          <div class="sv-invite" id="sv-invite">
+            <p>you're in! <span>help shape rilo? (30 sec, all optional)</span></p>
+            <button type="button" class="btn btn--lg" id="sv-go">let's go</button>
+            <button type="button" class="sv-link" id="sv-no">no thanks</button>
+          </div>
+          <p id="sv-bye" hidden>you're on the list.</p>
+        </div>
+        <div id="survey" hidden></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <p>made by Ethan Dunn</p>
+    <p class="foot__links">
+      <a href="/privacy">privacy</a>
+      <a href="/support">support</a>
+      <a href="https://instagram.com/ethandunnofficial" target="_blank" rel="noopener">instagram</a>
+    </p>
+  </div>
+</footer>
+
+<script is:inline src="/js/survey.js"></script>
+<script>
+  import { wireWaitlist } from '../scripts/waitlist';
+  import { wireReveal, wireDemo, wireLevels } from '../scripts/motion';
+  wireWaitlist();
+  wireReveal();
+  wireDemo();
+  wireLevels();
+</script>
+</body>
+</html>

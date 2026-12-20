@@ -1,0 +1,305 @@
+/* Rilo homepage: the new sections. Colors, fonts, buttons, the phone
+   frame and the sky all come from /css/style.css (shared with /privacy,
+   /support and /survey), so the look stays the same.
+   Motion is opacity + transform only, which iPhone Safari keeps smooth. */
+
+.home .nav .btn--sm{min-height:38px;padding:6px 16px;font-size:15px;box-shadow:0 3px 0 var(--line)}
+
+/* reveal on scroll (motion.ts adds .is-in) */
+.js [data-reveal]{
+  opacity:0;transform:translateY(24px);
+  transition:opacity .7s ease,transform .8s var(--ease);
+}
+.js [data-reveal].is-in{opacity:1;transform:none}
+
+.block{padding:72px 0}
+.block h2{margin-bottom:6px}
+
+.card{
+  background:var(--card);
+  border:2px solid var(--line);
+  border-radius:20px;
+  box-shadow:0 4px 0 var(--line);
+}
+
+/* ───────────────────────── 1 · hero ───────────────────────── */
+
+.hero2{
+  position:relative;
+  min-height:92vh;min-height:92svh;
+  display:flex;align-items:center;
+  padding:84px 0 calc(clamp(80px,11vw,150px) + 24px);
+  overflow:hidden;
+}
+.hero2 .wrap{position:relative;z-index:1}
+.hero2__rilo{
+  width:min(56vw,250px);margin:0 auto 10px;
+  filter:drop-shadow(0 10px 16px rgba(18,48,26,.18));
+  animation:bob 3.6s ease-in-out infinite;
+}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.hero2__title{
+  font-size:clamp(2rem,8.4vw,3.6rem);
+  max-width:15ch;margin-inline:auto;
+}
+.hero2__cta{
+  margin-top:26px;
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+}
+.btn--beta{min-width:min(100%,250px);font-size:20px}
+.beta-note{
+  margin:0;max-width:32ch;
+  font-size:14.5px;line-height:1.45;color:var(--ink-3);
+}
+.beta-note a{color:var(--green-ink);font-weight:600;text-underline-offset:3px}
+.hero2__hills{
+  position:absolute;left:0;right:0;bottom:-1px;
+  height:clamp(80px,11vw,150px);
+}
+.hero2__hills svg{width:100%;height:100%;display:block}
+/* below the hero, the light ground */
+#demo,#how,#why,.cta2,.signup{background:#EEF8E6}
+
+/* ───────────────────────── 2 · phone demo ───────────────────────── */
+
+.demo__grid{display:grid;gap:30px;align-items:center;justify-items:center}
+.demo__phone .phone{width:min(62vw,250px)}
+/* the screens have the status bar cropped off, so the screen is that shape */
+.demo .phone__screen{aspect-ratio:780/1592;transition:background .6s ease}
+.demo__text{text-align:center;width:100%;max-width:420px}
+.demo__steps{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px;text-align:left}
+.demo__step{
+  position:relative;overflow:hidden;
+  width:100%;display:block;
+  padding:12px 16px;
+  font:inherit;color:inherit;text-align:left;
+  background:rgba(255,251,241,.6);
+  border:2px solid transparent;border-radius:18px;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:background .3s ease,border-color .3s ease,box-shadow .3s ease;
+}
+.demo__step b{display:block;font-family:Fredoka,sans-serif;font-weight:600;font-size:1.12rem;line-height:1.25}
+.demo__step span{display:block;color:var(--ink-3);font-size:15.5px;line-height:1.4;margin-top:2px}
+.demo__step.is-on{background:var(--card);border-color:var(--line);box-shadow:0 4px 0 var(--line)}
+.demo__step::after{
+  content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;
+  background:var(--green-ink);transform:scaleX(0);transform-origin:left;
+}
+.demo__step.is-timing::after{animation:tab-fill 3.4s linear forwards}
+
+@media (min-width:860px){
+  .demo__grid{grid-template-columns:1fr 1fr;gap:64px}
+  .demo__phone{justify-self:end}
+  .demo__phone .phone{width:270px}
+  .demo__text{text-align:left;justify-self:start}
+}
+
+/* ───────────────────────── 3 · how it works ───────────────────────── */
+
+.steps{
+  list-style:none;margin:24px auto 0;padding:0;
+  display:grid;gap:12px;max-width:760px;text-align:left;
+}
+.steps li{display:flex;align-items:center;gap:14px;padding:16px 18px}
+.steps p{margin:0;font-family:Fredoka,sans-serif;font-weight:600;font-size:1.15rem;line-height:1.3}
+.steps__n{
+  flex:0 0 auto;width:38px;height:38px;border-radius:50%;
+  display:grid;place-items:center;
+  background:var(--ink);color:#fff;
+  font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;
+}
+.steps li:nth-child(2){transition-delay:.08s}
+.steps li:nth-child(3){transition-delay:.16s}
+@media (min-width:860px){
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .steps li{flex-direction:column;align-items:flex-start;padding:20px}
+}
+
+/* ───────────────────────── 4 · why rilo ───────────────────────── */
+
+.why{
+  list-style:none;margin:24px auto 0;padding:0;
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;
+  max-width:760px;text-align:left;
+}
+.why li{padding:16px}
+.why b{display:block;font-family:Fredoka,sans-serif;font-weight:600;font-size:1.1rem;line-height:1.25}
+.why span{display:block;margin-top:6px;font-size:14.5px;line-height:1.4;color:var(--ink-3)}
+.why li:nth-child(2){transition-delay:.06s}
+.why li:nth-child(3){transition-delay:.12s}
+.why li:nth-child(4){transition-delay:.18s}
+@media (max-width:359px){.why{grid-template-columns:1fr}}
+
+/* ───────────────────────── 5 · the skins ─────────────────────────
+   Without JS or with "reduce motion" on: a plain list of the 5.
+   With html.lv-on (motion.ts): a tall track with a pinned stage. */
+
+.lv{position:relative;background:#EEF8E6}
+.lv__stage{position:relative;padding:72px 0;text-align:center}
+.lv__head{padding:0 20px}
+.lv__head .label{margin-bottom:4px}
+.lv__more{margin:0;font-family:Fredoka,sans-serif;font-weight:600;font-size:clamp(1.15rem,4.4vw,1.5rem);line-height:1.25}
+.lv__slides{list-style:none;margin:20px auto 0;padding:0 20px;display:grid;gap:26px;max-width:420px}
+.lv__num{margin:0;font-family:Fredoka,sans-serif;line-height:.9}
+.lv__num span{
+  display:block;font-weight:600;font-size:15px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--green-ink);margin-bottom:2px;
+}
+.lv__num b{display:block;font-weight:700;font-size:clamp(4rem,22vw,8.5rem);letter-spacing:-.02em}
+.lv__art{position:relative;width:min(58vw,300px);margin:8px auto 0}
+.lv__art img{position:relative;z-index:1;width:100%;filter:drop-shadow(0 12px 18px rgba(18,48,26,.18))}
+.lv__name{margin:6px 0 0;font-family:Fredoka,sans-serif;font-weight:600;font-size:1.35rem}
+.lv__dots,.lv__glow{display:none}
+
+/* the gold finale: number, glow and halo (shown in both modes) */
+.lv__slide--gold .lv__num span{color:#9A6B00}
+.lv__slide--gold .lv__num b{
+  color:#C98A00;
+  background:linear-gradient(110deg,#A86F00 0%,#E9A800 30%,#FFE27A 46%,#E9A800 62%,#A86F00 100%);
+  background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 4px 0 rgba(120,80,0,.25));
+  animation:shimmer 2.8s linear infinite;
+}
+@keyframes shimmer{from{background-position:120% 0}to{background-position:-130% 0}}
+.lv__halo{
+  position:absolute;left:50%;top:50%;z-index:0;
+  width:150%;aspect-ratio:1;translate:-50% -50%;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(255,215,90,.95) 0%,rgba(255,200,60,.45) 35%,rgba(255,200,60,0) 68%);
+  animation:halo 3s ease-in-out infinite;
+}
+.lv__halo::before{
+  /* slow sun rays turning behind him */
+  content:"";position:absolute;inset:8%;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(255,236,150,.7) 0deg 8deg,rgba(255,236,150,0) 8deg 24deg);
+  -webkit-mask:radial-gradient(circle,#000 20%,transparent 70%);
+  mask:radial-gradient(circle,#000 20%,transparent 70%);
+  animation:spin 18s linear infinite;
+}
+@keyframes halo{0%,100%{transform:scale(.92);opacity:.85}50%{transform:scale(1.04);opacity:1}}
+@keyframes spin{to{transform:rotate(1turn)}}
+.lv__slide--gold .lv__name{color:#8A5E00}
+
+/* ── pinned mode ── */
+.lv-on .lv__track{height:520vh;height:520svh}
+.lv-on .lv__stage{
+  position:sticky;top:0;
+  height:100vh;height:100svh;
+  padding:74px 0 18px;
+  display:flex;flex-direction:column;align-items:center;
+  overflow:hidden;
+}
+.lv-on .lv__slides{
+  position:relative;flex:1 1 auto;width:100%;max-width:none;
+  margin:0;padding:0;display:block;
+}
+.lv-on .lv__slide{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;
+  transition:opacity .35s ease;
+}
+.lv-on .lv__slide.is-on{opacity:1;transition:opacity .6s ease}
+.lv-on .lv__num b{font-size:clamp(4rem,min(24vw,15svh),9rem)}
+.lv-on .lv__art{width:min(68vw,38vh,340px);width:min(68vw,38svh,340px)}
+
+/* each level comes in its own way; going back out they fade */
+.lv-on .lv__num,.lv-on .lv__art,.lv-on .lv__name{
+  transition:transform .4s ease,opacity .4s ease;
+}
+/* (.lv__slide.is-on: must outrank each level's hidden start below) */
+.lv-on .lv__slide.is-on .lv__num,.lv-on .lv__slide.is-on .lv__art,.lv-on .lv__slide.is-on .lv__name{
+  transform:none;opacity:1;
+  transition:transform .9s cubic-bezier(.2,.9,.25,1.12),opacity .6s ease;
+}
+.lv-on .lv__slide.is-on .lv__art{transition-delay:.08s}
+.lv-on .lv__slide.is-on .lv__name{transition-delay:.18s}
+
+/* level 1: a soft fade up */
+.lv-on .lv__slide--fade .lv__num,
+.lv-on .lv__slide--fade .lv__art,
+.lv-on .lv__slide--fade .lv__name{transform:translateY(22px);opacity:0}
+
+/* level 10: pops in with a spring */
+.lv-on .lv__slide--pop .lv__num{transform:scale(.3);opacity:0}
+.lv-on .lv__slide--pop .lv__art{transform:scale(.25) rotate(-14deg);opacity:0}
+.lv-on .lv__slide--pop .lv__name{transform:scale(.6);opacity:0}
+.lv-on .lv__slide--pop.is-on .lv__art{transition:transform .8s cubic-bezier(.3,1.6,.4,1),opacity .4s ease}
+
+/* level 25: the astronaut drifts up from below, then keeps floating */
+.lv-on .lv__slide--float .lv__num{transform:translateY(-30px);opacity:0}
+.lv-on .lv__slide--float .lv__art{transform:translateY(55%) rotate(-12deg);opacity:0}
+.lv-on .lv__slide--float .lv__name{transform:translateY(30px);opacity:0}
+.lv-on .lv__slide--float.is-on .lv__art{transition:transform 1.4s cubic-bezier(.2,.8,.2,1),opacity .8s ease}
+.lv-on .lv__slide--float.is-on .lv__art img{animation:drift 4.5s ease-in-out 1.2s infinite}
+@keyframes drift{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -12px;rotate:3deg}}
+
+/* level 50: the ronin dashes in from the side */
+.lv-on .lv__slide--dash .lv__num{transform:translateX(-70vw);opacity:0}
+.lv-on .lv__slide--dash .lv__art{transform:translateX(80vw) skewX(-14deg);opacity:0}
+.lv-on .lv__slide--dash .lv__name{transform:translateX(40vw);opacity:0}
+.lv-on .lv__slide--dash.is-on .lv__art{transition:transform .55s cubic-bezier(.2,.9,.3,1.15),opacity .3s ease}
+
+/* level 100: the finale, zooming down into a gold glow */
+.lv-on .lv__slide--gold .lv__num{transform:scale(1.8);opacity:0}
+.lv-on .lv__slide--gold .lv__art{transform:scale(.5) translateY(20%);opacity:0}
+.lv-on .lv__slide--gold .lv__name{transform:translateY(20px);opacity:0}
+.lv-on .lv__slide--gold.is-on .lv__num{transition:transform 1s cubic-bezier(.2,.9,.25,1),opacity .5s ease}
+.lv-on .lv__slide--gold.is-on .lv__art{transition:transform 1.1s cubic-bezier(.25,1.4,.4,1) .15s,opacity .6s ease .15s}
+.lv-on .lv__slide--gold .lv__halo{opacity:0;transition:opacity .4s ease}
+.lv-on .lv__slide--gold.is-on .lv__halo{opacity:1;transition:opacity 1.2s ease .3s}
+
+/* the whole stage warms to gold for level 100 */
+.lv-on .lv__glow{
+  display:block;position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 58%,rgba(255,214,90,.75),rgba(255,214,90,0) 70%),
+    linear-gradient(180deg,#FFF6D8 0%,#FFE9A8 78%,#EEF8E6 100%);
+  opacity:0;transition:opacity .9s ease;
+}
+.lv-on .lv__stage.is-gold .lv__glow{opacity:1}
+.lv-on .lv__head,.lv-on .lv__slides,.lv-on .lv__dots{position:relative;z-index:1}
+
+/* how far along: one dot per level */
+.lv-on .lv__dots{display:flex;gap:8px;justify-content:center;padding-top:8px}
+.lv__dots span{
+  width:9px;height:9px;border-radius:50%;
+  border:2px solid var(--ink);
+  transition:background .3s ease,transform .3s var(--ease);
+}
+.lv__dots span.is-on{background:var(--ink)}
+.lv-on .is-gold .lv__dots span.is-on{background:#C98A00;border-color:#8A5E00}
+
+/* the plain list: give the gold one its glow as a card */
+html:not(.lv-on) .lv__slide--gold{
+  padding:20px 0;border-radius:24px;
+  background:radial-gradient(ellipse at 50% 60%,#FFE39A,#FFF6D8 70%);
+}
+
+/* ───────────────────────── 6 · second button ───────────────────────── */
+
+.cta2__rilo{width:min(40vw,170px);margin:0 auto 12px}
+
+/* ───────────────────────── 7 · signup ───────────────────────── */
+
+.signup{padding-top:12px}
+.signup__card{
+  padding:24px 18px;
+  background:rgba(255,251,241,.7);
+  border:2px dashed rgba(18,48,26,.25);
+  border-radius:22px;
+}
+.signup__card h3{font-size:clamp(1.3rem,4.8vw,1.6rem)}
+.signup__card > p{margin:6px 0 0;color:var(--ink-3)}
+.signup .wait__form{margin-top:16px}
+.signup .wait__form .btn{font-size:18px}
+
+/* ───────────────────────── reduce motion ───────────────────────── */
+
+@media (prefers-reduced-motion:reduce){
+  .js [data-reveal]{opacity:1;transform:none;transition:none}
+  .hero2__rilo,.lv__halo,.lv__halo::before,.lv__slide--gold .lv__num b{animation:none}
+}
