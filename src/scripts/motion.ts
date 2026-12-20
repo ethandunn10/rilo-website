@@ -69,6 +69,7 @@ export function wireLevels() {
   if (!track || !stage || reduced()) return;
   const slides = [...stage.querySelectorAll<HTMLElement>('.lv__slide')];
   const dots = [...stage.querySelectorAll<HTMLElement>('.lv__dots span')];
+  const rail = [...stage.querySelectorAll<HTMLElement>('.lv__rail li')];
   let current = -1;
   let ticking = false;
   let near = false;
@@ -81,6 +82,7 @@ export function wireLevels() {
       s.classList.toggle('is-past', k < n);
     });
     dots.forEach((d, k) => d.classList.toggle('is-on', k <= n));
+    rail.forEach((r, k) => r.classList.toggle('is-on', k === n));
     stage.classList.toggle('is-gold', n === slides.length - 1);
   };
 
@@ -109,4 +111,25 @@ export function wireLevels() {
   window.addEventListener('resize', onScroll, { passive: true });
   document.documentElement.classList.add('lv-on');
   set(0);
+}
+
+/* the Rilo world: whichever section crosses the middle of the screen
+   picks the sky (grass, bamboo, sunset, snow, sakura) and they crossfade */
+export function wireThemes() {
+  const skies = [...document.querySelectorAll<HTMLElement>('.sky')];
+  const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  let current = 'grass';
+  const set = (id: string) => {
+    if (id === current) return;
+    const sky = skies.find((s) => s.dataset.theme === id);
+    if (!sky) return;
+    current = id;
+    skies.forEach((s) => s.classList.toggle('is-on', s === sky));
+    if (meta && sky.dataset.color) meta.content = sky.dataset.color;
+  };
+  if (!('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) set((e.target as HTMLElement).dataset.theme ?? 'grass'); });
+  }, { rootMargin: '-50% 0px -50% 0px' });
+  document.querySelectorAll<HTMLElement>('main [data-theme]').forEach((s) => io.observe(s));
 }

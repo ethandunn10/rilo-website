@@ -12,7 +12,13 @@
 }
 .js [data-reveal].is-in{opacity:1;transform:none}
 
-.block{padding:72px 0}
+.block{
+  position:relative;
+  min-height:88vh;min-height:88svh;
+  display:flex;align-items:center;
+  padding:84px 0 calc(var(--hills) + 28px);
+}
+.block > .wrap{width:100%}
 .block h2{margin-bottom:6px}
 
 .card{
@@ -28,8 +34,7 @@
   position:relative;
   min-height:92vh;min-height:92svh;
   display:flex;align-items:center;
-  padding:84px 0 calc(clamp(80px,11vw,150px) + 24px);
-  overflow:hidden;
+  padding:84px 0 calc(var(--hills) + 24px);
 }
 .hero2 .wrap{position:relative;z-index:1}
 .hero2__rilo{
@@ -58,7 +63,6 @@
 }
 .hero2__hills svg{width:100%;height:100%;display:block}
 /* below the hero, the light ground */
-#demo,#how,#why,.cta2,.signup{background:#EEF8E6}
 
 /* ───────────────────────── 2 · phone demo ───────────────────────── */
 
@@ -135,7 +139,7 @@
    Without JS or with "reduce motion" on: a plain list of the 5.
    With html.lv-on (motion.ts): a tall track with a pinned stage. */
 
-.lv{position:relative;background:#EEF8E6}
+.lv{position:relative}
 .lv__stage{position:relative;padding:72px 0;text-align:center}
 .lv__head{padding:0 20px}
 .lv__head .label{margin-bottom:4px}
@@ -156,7 +160,7 @@
 .lv__slide--gold .lv__num span{color:#9A6B00}
 .lv__slide--gold .lv__num b{
   color:#C98A00;
-  background:linear-gradient(110deg,#A86F00 0%,#E9A800 30%,#FFE27A 46%,#E9A800 62%,#A86F00 100%);
+  background:linear-gradient(110deg,#C98A00 0%,#F2B705 30%,#FFE9A0 46%,#F2B705 62%,#C98A00 100%);
   background-size:250% 100%;
   -webkit-background-clip:text;background-clip:text;
   -webkit-text-fill-color:transparent;
@@ -184,11 +188,11 @@
 .lv__slide--gold .lv__name{color:#8A5E00}
 
 /* ── pinned mode ── */
-.lv-on .lv__track{height:520vh;height:520svh}
+.lv-on .lv__track{height:320vh;height:320svh}
 .lv-on .lv__stage{
   position:sticky;top:0;
   height:100vh;height:100svh;
-  padding:74px 0 18px;
+  padding:74px 0 calc(var(--hills) * .55);
   display:flex;flex-direction:column;align-items:center;
   overflow:hidden;
 }
@@ -257,7 +261,7 @@
   display:block;position:absolute;inset:0;z-index:0;
   background:
     radial-gradient(ellipse 80% 60% at 50% 58%,rgba(255,214,90,.75),rgba(255,214,90,0) 70%),
-    linear-gradient(180deg,#FFF6D8 0%,#FFE9A8 78%,#EEF8E6 100%);
+    linear-gradient(180deg,rgba(255,246,216,.96) 0%,rgba(255,233,168,.92) 72%,rgba(255,233,168,0) 100%);
   opacity:0;transition:opacity .9s ease;
 }
 .lv-on .lv__stage.is-gold .lv__glow{opacity:1}
@@ -285,10 +289,11 @@ html:not(.lv-on) .lv__slide--gold{
 
 /* ───────────────────────── 7 · signup ───────────────────────── */
 
-.signup{padding-top:12px}
+.signup{min-height:0;padding-top:0}
+.cta2{min-height:0;padding-bottom:40px}
 .signup__card{
   padding:24px 18px;
-  background:rgba(255,251,241,.7);
+  background:rgba(255,251,241,.88);
   border:2px dashed rgba(18,48,26,.25);
   border-radius:22px;
 }
@@ -303,3 +308,46 @@ html:not(.lv-on) .lv__slide--gold{
   .js [data-reveal]{opacity:1;transform:none;transition:none}
   .hero2__rilo,.lv__halo,.lv__halo::before,.lv__slide--gold .lv__num b{animation:none}
 }
+
+/* ───────────────── computer: fill the sides ─────────────────
+   the level number moves to the left of the panda, and a rail of
+   all 5 levels sits on the right */
+.lv__rail{display:none}
+@media (min-width:900px){
+  .hero2__rilo{width:230px}
+  .hero2__title{max-width:19ch;font-size:clamp(2.6rem,4.6vw,3.6rem)}
+  .lv-on .lv__slide{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-template-areas:"num art" "num name";
+    align-content:center;column-gap:4vw;
+    padding:0 160px 0 6vw;
+  }
+  .lv-on .lv__num{grid-area:num;align-self:center;text-align:right}
+  .lv-on .lv__num b{font-size:clamp(8rem,17vw,15rem)}
+  .lv-on .lv__num span{font-size:18px}
+  .lv-on .lv__art{grid-area:art;justify-self:start;width:min(32vw,44vh,440px);margin:0}
+  .lv-on .lv__name{grid-area:name;justify-self:start;width:min(32vw,44vh,440px);font-size:1.6rem}
+  .lv-on .lv__dots{display:none}
+  .lv-on .lv__rail{
+    display:flex;flex-direction:column;gap:10px;
+    position:absolute;right:max(24px,4vw);top:50%;z-index:1;
+    transform:translateY(-40%);
+    list-style:none;margin:0;padding:0;
+  }
+  .lv__rail li{
+    width:96px;padding:8px 6px 6px;
+    background:rgba(255,251,241,.7);
+    border:2px solid transparent;border-radius:16px;
+    text-align:center;
+    opacity:.6;
+    transition:opacity .3s ease,background .3s ease,border-color .3s ease,transform .3s var(--ease);
+  }
+  .lv__rail img{width:56px;margin:0 auto}
+  .lv__rail span{display:block;font-family:Fredoka,sans-serif;font-weight:600;font-size:13px}
+  .lv__rail li.is-on{opacity:1;background:var(--card);border-color:var(--line);box-shadow:0 3px 0 var(--line);transform:scale(1.06)}
+  .is-gold .lv__rail li.is-on{background:#FFF3C9;border-color:#8A5E00;box-shadow:0 3px 0 #8A5E00}
+}
+
+/* the panda on the hills stands on top of them, not behind */
+.w-rilo{z-index:1;bottom:58%}
